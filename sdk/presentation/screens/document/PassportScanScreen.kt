@@ -64,11 +64,18 @@ fun PassportScanScreen(
     val passportData by viewModel.passportData.collectAsState()
     val recognizedText by viewModel.recognizedText.collectAsState()
     
-    // Handle success navigation with delay (like iOS)
+    // Handle success navigation with delay (like iOS) and play success sound
     LaunchedEffect(uiState.isComplete) {
         if (uiState.isComplete) {
+            // Play custom success sound when green screen appears
+            val soundManager = com.artiusid.sdk.utils.CameraSoundManager(context)
+            soundManager.playSuccessSound()
+            
             kotlinx.coroutines.delay(2000) // Show success for 2 seconds
             onPassportScanComplete()
+            
+            // Cleanup sound manager
+            soundManager.cleanup()
         }
     }
     
@@ -244,10 +251,11 @@ private fun CameraPreview(
     LaunchedEffect(Unit) {
         Log.d("PassportScan", "Initializing PassportTextAnalyzer")
         textAnalyzer = PassportTextAnalyzer(
+            context = context,
             onMRZDetected = onMRZDetected,
             onTextRecognized = onTextRecognized,
             onPassportCaptured = { bitmap ->
-                Log.d("PassportScan", "📸 Passport captured: ${bitmap.width}x${bitmap.height}")
+                Log.d("PassportScan", "📸 Government Passport captured: ${bitmap.width}x${bitmap.height}")
                 // TODO: Store or process captured passport image
             }
         )

@@ -74,17 +74,17 @@ Copyright © 2024 artius.iD. All rights reserved.
 ### Gradle
 Add the AAR file to your project:
 
-1. Copy `artiusid-sdk-1.0.0.aar` to your app's `libs` directory
+1. Copy `artiusid-sdk-1.0.2.aar` to your app's `libs` directory
 2. Add to your app's `build.gradle`:
 
 ```gradle
 dependencies {
-    implementation files('libs/artiusid-sdk-1.0.0.aar')
+    implementation files('libs/artiusid-sdk-1.0.2.aar')
 }
 ```
 
 ## Version
-Current version: **1.0.0**
+Current version: **1.0.2**
 
 ## Documentation
 - [Security Guide](docs/SDK_DISTRIBUTION_SECURITY.md)
